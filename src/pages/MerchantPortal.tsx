@@ -12,6 +12,7 @@ import { Tabs, Progress, Toasts } from '../components/ui/Misc'
 import { Kpi, Money } from '../components/ui/Kpi'
 import { ShipmentDrawer } from '../components/ShipmentDrawer'
 import { SurfaceSwitcher } from '../components/SurfaceSwitcher'
+import { DemoBadge } from '../components/ui/DemoBadge'
 import { CHART, TooltipBox, axisProps } from '../components/charts/ChartKit'
 import { downloadCsv, egp, num, STATUS_LABEL, STATUS_TONE, dateShort } from '../lib/format'
 import type { Shipment, ShipmentStatus } from '../data/types'
@@ -91,6 +92,7 @@ export function MerchantPortal() {
             </select>
           </div>
           <div className="ms-auto flex items-center gap-2">
+            <DemoBadge className="hidden sm:inline-flex" />
             <button onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')} className="grid h-8 w-8 place-items-center rounded-lg border border-line bg-panel2 text-muted hover:text-white" aria-label="language">
               <Globe size={15} />
             </button>

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Code2 } from 'lucide-react'
+import { Code2, FlaskConical } from 'lucide-react'
 import {
   ArrowLeft, ArrowRight, BarChart3, CheckCircle2, ChevronLeft, Globe, Layers, MapPin, Menu, Package,
   Search, ShieldCheck, Smartphone, Sparkles, Store, Truck, Wallet, X, Zap,
@@ -205,6 +205,15 @@ export function Landing() {
           </div>
         )}
       </header>
+
+      <div className="border-b border-amber-200 bg-amber-50">
+        <div className="mx-auto flex max-w-6xl items-center justify-center gap-2 px-4 py-1.5 text-center text-[10.5px] font-semibold text-amber-800">
+          <FlaskConical size={12} />
+          {lang === 'ar'
+            ? 'نسخة ديمو للبورتفوليو — كل البيانات والشحنات والأرقام تجريبية، مفيش باك إند أو دفع حقيقي.'
+            : 'Portfolio demo — all shipments, numbers and accounts are sample data. No real backend or payments.'}
+        </div>
+      </div>
 
       <section className="relative overflow-hidden">
         <div className="pointer-events-none absolute -top-40 start-1/2 h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-brand/10 blur-3xl" />

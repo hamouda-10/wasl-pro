@@ -9,6 +9,7 @@ import { Button } from '../components/ui/Button'
 import { LiveMap } from '../components/LiveMap'
 import { Modal } from '../components/ui/Overlay'
 import { Progress } from '../components/ui/Misc'
+import { DemoBadge } from '../components/ui/DemoBadge'
 import { COURIER_LABEL, COURIER_TONE, egp, num, STATUS_LABEL, STATUS_TONE, timeShort } from '../lib/format'
 import type { Shipment } from '../data/types'
 
@@ -68,7 +69,8 @@ export function CourierApp() {
               ))}
             </select>
           </div>
-          <div className="mt-2.5 grid grid-cols-3 gap-2">
+          <div className="mt-2 flex justify-center"><DemoBadge /></div>
+          <div className="mt-2 grid grid-cols-3 gap-2">
             {[
               [num(active.length), lang === 'ar' ? 'مهام' : 'tasks'],
               [egp(earnings, lang), lang === 'ar' ? 'أرباح النهاردة' : 'earnings'],

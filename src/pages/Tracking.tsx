@@ -4,6 +4,7 @@ import { CheckCircle2, Clock, MapPin, Package, Phone, Search, Star, Truck, Arrow
 import { useStore } from '../store/store'
 import { LiveMap } from '../components/LiveMap'
 import { Badge } from '../components/ui/Badge'
+import { DemoBadge } from '../components/ui/DemoBadge'
 import { Button } from '../components/ui/Button'
 import { STATUS_LABEL, STATUS_TONE, dateTime, egp, timeAgo } from '../lib/format'
 import type { Shipment, ShipmentStatus } from '../data/types'
@@ -63,6 +64,7 @@ export function Tracking() {
             <span className="text-[14px] font-extrabold text-slate-900">WASL <span className="text-brand">PRO</span></span>
           </Link>
           <span className="text-[11px] font-semibold text-slate-400">/ {lang === 'ar' ? 'تتبع الشحنة' : 'Track shipment'}</span>
+          <DemoBadge />
           <Link to="/app" className="ms-auto inline-flex items-center gap-1 text-[11.5px] font-bold text-slate-500 hover:text-slate-900">
             <ArrowLeft size={13} /> {lang === 'ar' ? 'لوحة الإدارة' : 'Admin'}
           </Link>

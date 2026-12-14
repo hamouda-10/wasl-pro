@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { Bell, CheckCheck, ChevronDown, Globe, Menu, Search, Truck } from 'lucide-react'
 import { useStore } from '../../store/store'
 import { timeAgo } from '../../lib/format'
+import { DemoBadge } from '../ui/DemoBadge'
 
 const TITLES: Record<string, any> = {
   '/app': 'ov.title',
@@ -39,7 +40,7 @@ export function Topbar({ onMenu, onSearch }: { onMenu: () => void; onSearch: () 
 
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-[15px] font-extrabold leading-tight text-white sm:text-[17px]">{t(TITLES[loc.pathname] ?? 'ov.title')}</h1>
-          <p className="hidden truncate text-[11px] text-dim sm:block">{t('app.tagline')}</p>
+          <p className="hidden items-center gap-2 truncate text-[11px] text-dim sm:flex">{t('app.tagline')} <DemoBadge /></p>
         </div>
 
         <button

@@ -5,7 +5,7 @@ import { Button } from '../components/ui/Button'
 import { SectionCard } from '../components/ui/Card'
 import { StatRow } from '../components/ui/Misc'
 import { Confirm } from '../components/ui/Confirm'
-import { DEMO_USER, logout } from '../lib/auth'
+import { logout } from '../lib/auth'
 
 export function Settings() {
   const { t, lang, data, shipments, exportData, importData, resetData, toast } = useStore()
@@ -40,7 +40,7 @@ export function Settings() {
           <div className="rounded-xl border border-line bg-panel2 px-3">
             <StatRow label={lang === 'ar' ? 'التخزين' : 'Storage'} value={<span className="flex items-center gap-1.5 text-[11.5px]"><Database size={12} className="text-ok" /> localStorage</span>} />
             <StatRow label={lang === 'ar' ? 'آخر حفظ' : 'Last save'} value={lang === 'ar' ? 'تلقائي' : 'Automatic'} />
-            <StatRow label={lang === 'ar' ? 'المستخدم' : 'User'} value={DEMO_USER.email} />
+            <StatRow label={lang === 'ar' ? 'نوع البيانات' : 'Data type'} value={<span className="flex items-center gap-1 text-warn">{lang === 'ar' ? 'تجريبية (seed)' : 'Demo (seed)'}</span>} />
           </div>
           <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
             <Button size="sm" variant="outline" onClick={() => { exportData(); toast(lang === 'ar' ? 'تم تصدير البيانات' : 'Data exported') }}>
@@ -75,6 +75,7 @@ export function Settings() {
         <SectionCard title={lang === 'ar' ? 'الحساب والصلاحيات' : 'Account & access'} sub={lang === 'ar' ? 'RBAC — سوبر أدمن' : 'RBAC — super admin'} bodyClass="p-4">
           <div className="rounded-xl border border-line bg-panel2 px-3">
             <StatRow label={lang === 'ar' ? 'الدور' : 'Role'} value={t('app.role')} />
+            <StatRow label={lang === 'ar' ? 'مصادقة المستخدمين' : 'User auth'} value={lang === 'ar' ? 'غير متصلة (ديمو)' : 'Not wired (demo)'} />
             <StatRow label={lang === 'ar' ? 'الصلاحيات' : 'Permissions'} value={lang === 'ar' ? 'كل الفروع + المالية' : 'All hubs + finance'} />
             <StatRow label={lang === 'ar' ? 'الجلسة' : 'Session'} value={<span className="flex items-center gap-1 text-ok"><ShieldCheck size={12} /> {lang === 'ar' ? 'نشطة' : 'Active'}</span>} />
           </div>
@@ -92,8 +93,8 @@ export function Settings() {
           </Button>
           <p className="mt-3 text-[10.5px] leading-relaxed text-dim">
             {lang === 'ar'
-              ? 'كل البيانات اللي بتضيفها من اللوحة بتظهر فورًا في تتبع العميل وكل الشاشات، وبتفضل محفوظة بعد الريفريش.'
-              : 'Everything you add appears instantly in customer tracking and every screen, and persists after refresh.'}
+              ? 'نسخة ديمو للبورتفوليو: البيانات تجريبية (seed) وبتتحفظ على جهازك فقط. مفيش باك إند ولا مزامنة بين الأجهزة، وتسجيل الدخول مش مصادقة حقيقية.'
+              : 'Portfolio demo build: seed data, stored on this device only. No backend, no cross-device sync, and the sign-in is not real authentication.'}
           </p>
         </SectionCard>
       </div>
