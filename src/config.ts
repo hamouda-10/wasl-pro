@@ -1,0 +1,5 @@
+export const SCOPE = ((import.meta as any).env?.VITE_SCOPE as string) || 'admin'
+export const PUBLIC_URL = 'https://wasl-pro.pages.dev'
+export const ADMIN_URL = 'https://wasl-pro-admin.pages.dev'
+export const REPO_URL = 'https://github.com/hamouda-10/wasl-pro'
+export const IS_ADMIN = SCOPE === 'admin'

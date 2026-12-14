@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-ink text-white font-sans antialiased;
+    overflow-x: hidden;
+  }
+  #root { overflow-x: hidden; }
+  ::selection { background: rgba(255,107,0,0.35); }
+  /* Scrollbars */
+  * { scrollbar-width: thin; scrollbar-color: #2a3039 transparent; }
+  *::-webkit-scrollbar { width: 8px; height: 8px; }
+  *::-webkit-scrollbar-thumb { background: #2a3039; border-radius: 8px; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+}
+
+@layer components {
+  .card { @apply bg-panel border border-line rounded-2xl shadow-card; }
+  .card-pad { @apply p-4 sm:p-5; }
+  .hair { @apply border-line; }
+  .focus-ring { @apply outline-none focus-visible:ring-2 focus-visible:ring-brand/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ink; }
+  .num { font-variant-numeric: tabular-nums; }
+  .scroll-x { @apply overflow-x-auto; }
+  .grid-fade {
+    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.06) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+  .live-dot { box-shadow: 0 0 0 0 rgba(47,191,113,0.7); animation: pulseRing 2s infinite; }
+}
+
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(47,191,113,0.55); }
+  70% { box-shadow: 0 0 0 8px rgba(47,191,113,0); }
+  100% { box-shadow: 0 0 0 0 rgba(47,191,113,0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.anim-in { animation: slideIn .28s ease-out both; }
+@keyframes drawerIn {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.drawer-in { animation: drawerIn .24s ease-out both; }
